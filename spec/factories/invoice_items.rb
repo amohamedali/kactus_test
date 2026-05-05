@@ -18,6 +18,6 @@ FactoryBot.define do
     quantity { 1 }
     price { 1.5 }
     tva { 1.5 }
-    invoice_id { 1 }
+    association :invoice
   end
 end

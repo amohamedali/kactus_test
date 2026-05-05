@@ -13,5 +13,9 @@ FactoryBot.define do
   factory :invoice do
     name { "MyString" }
     validated { false }
+
+    trait :validated do
+      validated { true }
+    end
   end
 end
