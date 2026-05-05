@@ -48,6 +48,15 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Behaviour test framework [https://github.com/rspec/rspec-rails]
+  gem 'rspec-rails', '~> 8.0.0'
+
+  # Fixture replacement [https://github.com/thoughtbot/factory_bot_rails]
+  gem 'factory_bot_rails'
+
+  # Add a comment summarizing the current schema to the top of Models [https://github.com/ctran/annotate_models]
+  gem 'annotate'
 end
 
 group :development do
