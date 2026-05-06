@@ -1,0 +1,47 @@
+<%# app/views/invoice_items/_form.html.erb %>
+<tr id="new-item-row" style="display: none;" class="border-t border-gray-200">
+  <form id="new-item-form"
+    action="<%= invoice_invoice_items_path(invoice) %>"
+    method="post"
+    data-action="submit->invoice-items#create">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+  </form>
+
+  <td class="px-4 py-2.5">
+    <input type="text" name="invoice_item[name]" form="new-item-form" placeholder="Name"
+      class="w-full border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-gray-300">
+  </td>
+  <td class="px-4 py-2.5">
+    <input type="number" name="invoice_item[quantity]" form="new-item-form" placeholder="Qty" min="1"
+      class="w-full border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-gray-300">
+  </td>
+  <td class="px-4 py-2.5">
+    <input type="number" name="invoice_item[price]" form="new-item-form" placeholder="Price" step="0.01"
+      class="w-full border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-gray-300">
+  </td>
+  <td class="px-4 py-2.5">
+    <input type="number" name="invoice_item[tva]" form="new-item-form" placeholder="TVA %" step="0.01"
+      class="w-full border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-gray-300">
+  </td>
+  <td class="px-4 py-2.5">
+    <div class="flex items-center gap-2">
+      <input type="submit" form="new-item-form" value="Save"
+        class="text-xs border border-gray-300 rounded-lg px-2.5 py-1.5 hover:bg-gray-50 cursor-pointer">
+      <button type="button" class="text-xs text-gray-400 hover:text-gray-600"
+        data-action="click->invoice-items#hideNewItemForm">Cancel</button>
+    </div>
+  </td>
+</tr>
+
+<tr id="add-item-row" class="border-t border-dashed border-gray-300">
+  <td colspan="7">
+    <div class="flex items-center justify-center py-3">
+      <button type="button"
+        class="flex items-center gap-2 text-sm text-gray-400 hover:text-gray-600 border border-gray-300 rounded-lg px-3 py-1.5 transition-colors"
+        data-action="click->invoice-items#showNewItemForm">
+        <%= heroicon "plus", variant: :outline, options: { class: "w-4 h-4" } %>
+        New item
+      </button>
+    </div>
+  </td>
+</tr>

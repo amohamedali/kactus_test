@@ -1,0 +1,57 @@
+<tr id="<%= dom_id(invoice_item) %>" class="border-b border-gray-100">
+  <td class="px-4 py-3"><%= invoice_item.name %></td>
+  <td class="px-4 py-3 text-gray-500"><%= invoice_item.quantity %></td>
+  <td class="px-4 py-3 text-gray-500"><%= invoice_item.price %>€</td>
+  <%#>TVA is stored as a decimal of 1 so we multiply by 100 to get percentage<%>
+  <td class="px-4 py-3 text-gray-500"><%= invoice_item.tva * 100 %>%</td>
+  <td class="px-4 py-3 text-gray-500"><%= invoice_item.total %>€</td>
+  <td class="px-4 py-3 text-gray-500"><%= invoice_item.total_with_tax.round(2) %>€</td>
+  <td class="px-4 py-3 text-right">
+    <div class="flex items-center justify-end gap-2">
+      <button data-action="click->invoice-items#showEditItemForm" data-invoice-item-id="<%= invoice_item.id %>" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 hover:text-gray-700">
+        <%= heroicon "pencil-square", variant: :outline, options: { class: "w-4 h-4" } %>
+      </button>
+      <button data-action="click->invoice-items#destroy" data-invoice-item-id="<%= invoice_item.id %>" class="p-1.5 rounded-lg hover:bg-gray-100 text-red-400 hover:text-red-600">
+        <%= heroicon "trash", variant: :outline, options: { class: "w-4 h-4" } %>
+      </button>
+    </div>
+  </td>
+</tr>
+
+<tr id="<%= dom_id(invoice_item, :edit) %>" style="display: none;" class="border-b border-gray-100">
+  <form id="<%= dom_id(invoice_item, :form) %>"
+    action="<%= invoice_invoice_item_path(invoice_id: invoice_item.invoice, id: invoice_item.id) %>"
+    method="post"
+    data-invoice-item-id="<%= invoice_item.id %>"
+    data-action="submit->invoice-items#update">
+    <input type="hidden" name="_method" value="patch">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+  </form>
+
+  <td class="px-4 py-2.5">
+    <input type="text" name="invoice_item[name]" form="<%= dom_id(invoice_item, :form) %>"
+      value="<%= invoice_item.name %>"
+      class="w-full border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-gray-300">
+  </td>
+  <td class="px-4 py-2.5">
+    <input type="number" name="invoice_item[quantity]" form="<%= dom_id(invoice_item, :form) %>"
+      value="<%= invoice_item.quantity %>" min="1"
+      class="w-full border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-gray-300">
+  </td>
+  <td class="px-4 py-2.5">
+    <input type="number" name="invoice_item[price]" form="<%= dom_id(invoice_item, :form) %>"
+      value="<%= invoice_item.price %>" step="0.01"
+      class="w-full border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-gray-300">
+  </td>
+  <td class="px-4 py-2.5">
+    <input type="number" name="invoice_item[tva]" form="<%= dom_id(invoice_item, :form) %>"
+      value="<%= invoice_item.tva %>" step="0.01"
+      class="w-full border border-gray-200 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-gray-300">
+  </td>
+  <td class="px-4 py-2.5">
+    <div class="flex items-center gap-2">
+      <input type="submit" form="<%= dom_id(invoice_item, :form) %>" value="Save" class="text-xs border border-gray-300 rounded-lg px-2.5 py-1.5 hover:bg-gray-50 cursor-pointer">
+      <button type="button" class="text-xs text-gray-400 hover:text-gray-600" data-action="click->invoice-items#hideEditItemForm" data-invoice-item-id="<%= invoice_item.id %>">Cancel</button>
+    </div>
+  </td>
+</tr>

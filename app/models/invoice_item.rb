@@ -24,6 +24,17 @@ class InvoiceItem < ApplicationRecord
 
   belongs_to :invoice
 
+  def total
+    price * quantity
+  end
+
+  # TVA is represented as a fraction in database
+  # so for 20% tva we store 0.20
+  # total with tax becomes total * 1.20
+  def total_with_tax
+    total * (1 + tva)
+  end
+
 private
 
   def invoice_must_not_validated

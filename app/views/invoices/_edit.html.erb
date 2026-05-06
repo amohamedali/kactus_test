@@ -1,0 +1,34 @@
+<div class="p-6 w-full">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-xl font-medium"><%= invoice.name %></h1>
+  </div>
+
+  <div data-controller="invoice-items" data-invoice-items-url-value="<%= invoice_invoice_items_path(@invoice) %>" class="w-full border border-gray-200 rounded-xl overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 text-xs text-gray-500 font-medium">
+        <tr>
+          <th class="text-left px-4 py-2.5 border-b border-gray-200">Article</th>
+          <th class="text-left px-4 py-2.5 border-b border-gray-200">Quantity</th>
+          <th class="text-left px-4 py-2.5 border-b border-gray-200">Unitary Price</th>
+          <th class="text-left px-4 py-2.5 border-b border-gray-200">TVA</th>
+          <th class="text-left px-4 py-2.5 border-b border-gray-200">Total HT</th>
+          <th class="text-left px-4 py-2.5 border-b border-gray-200">Total TTC</th>
+          <th class="px-4 py-2.5 border-b border-gray-200"></th>
+        </tr>
+      </thead>
+      <tbody id="invoice-items-list" class="divide-y divide-gray-100">
+        <%= render @invoice.invoice_items %>
+      </tbody>
+      <tfoot>
+        <%= render "invoice_items/form", invoice: invoice %>
+      </tfoot>
+    </table>
+  </div>
+
+
+
+  <div>
+    <%#= render "invoice_total", invoice: invoice %>
+    <%#= link_to "Validate Invoice", validate_invoice_path(invoice) %>
+  </div>
+</div>
