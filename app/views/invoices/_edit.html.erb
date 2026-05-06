@@ -1,6 +1,12 @@
 <div class="p-6 w-full">
   <div class="flex items-center justify-between mb-6">
+    <%= link_to invoices_path, class: "flex p-1.5 rounded-lg hover:bg-gray-100 justify-between text-gray-500 hover:text-gray-700 border border-gray-200 p-3" do %>
+       <%= heroicon "arrow-left", options: { class: "w-4 m-1" } %> Save and leave
+    <% end %>
+  </div>
+  <div class="flex items-center mb-6">
     <h1 class="text-xl font-medium"><%= invoice.name %></h1>
+    <span class="inline-flex items-center rounded-md bg-purple-400/10 px-2 py-1 text-xs font-medium text-purple-400 inset-ring inset-ring-purple-400/30 m-2">Draft</span>
   </div>
 
   <div data-controller="invoice-items" data-invoice-items-url-value="<%= invoice_invoice_items_path(@invoice) %>" class="w-full border border-gray-200 rounded-xl overflow-hidden">
@@ -27,8 +33,10 @@
 
 
 
-  <div>
+  <div class="flex justify-end mt-2">
     <%#= render "invoice_total", invoice: invoice %>
-    <%#= link_to "Validate Invoice", validate_invoice_path(invoice) %>
+    <%= link_to invoice_validate_path(invoice), class: "flex p-1.5 bg-yellow-400 rounded-lg hover:bg-yellow-100 justify-between text-black-200 hover:text-gray-400 border border-gray-200 p-3" do %>
+      Validate Invoice <%= heroicon "arrow-right", options: { class: "w-4 m-1" } %>
+    <% end %>
   </div>
 </div>

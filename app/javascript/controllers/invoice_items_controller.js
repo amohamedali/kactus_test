@@ -19,10 +19,20 @@ export default class extends Controller {
     document.getElementById("new-item-form").reset()
   }
 
+  showNewItemButton() {
+    document.getElementById("add-item-row").style.display = ""
+  }
+
+  hideNewItemButton() {
+    document.getElementById("add-item-row").style.display = "none"
+    document.getElementById("new-item-row").style.display = "none"
+  }
+
   showEditItemForm(event) {
     const id = event.currentTarget.dataset.invoiceItemId
     document.getElementById(`invoice_item_${id}`).style.display = "none"
     document.getElementById(`edit_invoice_item_${id}`).style.display = ""
+    this.hideNewItemButton()
   }
 
   hideEditItemForm(event) {
@@ -34,6 +44,7 @@ export default class extends Controller {
   doHideEditItemForm(id) {
     document.getElementById(`invoice_item_${id}`).style.display = ""
     document.getElementById(`edit_invoice_item_${id}`).style.display = "none"
+    this.showNewItemButton()
   }
 
   async create(event) {
@@ -75,8 +86,6 @@ export default class extends Controller {
     event.preventDefault()
     const form = event.target
     const id = event.currentTarget.dataset.invoiceItemId
-
-    console.log(event.currentTarget.dataset)
 
     const response = await fetch(form.action, {
       method: "PATCH",
