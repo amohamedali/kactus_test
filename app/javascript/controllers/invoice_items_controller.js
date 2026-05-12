@@ -53,7 +53,10 @@ export default class extends Controller {
     const form = document.getElementById("new-item-form")
     const response = await fetch(form.action, {
       method: "POST",
-      headers: { Accept: "text/vnd.turbo-stream.html" },
+      headers: {
+        Accept: "text/vnd.turbo-stream.html",
+        "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
+      },
       body: new FormData(form)
     })
 
@@ -89,7 +92,10 @@ export default class extends Controller {
 
     const response = await fetch(form.action, {
       method: "PATCH",
-      headers: { Accept: "text/vnd.turbo-stream.html" },
+      headers: {
+        Accept: "text/vnd.turbo-stream.html",
+        "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
+      },
       body: new FormData(form)
     })
 

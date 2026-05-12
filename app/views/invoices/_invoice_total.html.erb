@@ -1,5 +1,5 @@
-  <div class="border border-gray-200">
-    <span> Total HT    2000e</span>
-    <span> Total TVA   2000e</span>
-    <span> Total TTC   2000e</span>
-  </div>
+<div data-controller="invoice-total" data-invoice-total-validated-value="<%= invoice.validated %>" data-invoice-total-invoice-id-value="<%= invoice.id %>" class="flex flex-col border border-gray-300 shadow-lg rounded-lg p-4 bg-white">
+  <span class="flex justify-between text-gray-700"><p>Total HT</p><p data-invoice-total-target="total" class="ml-4"><%= invoice.total.round(2) %>€</p></span>
+  <span class="flex justify-between text-gray-500"><p>Total TVA</p><p data-invoice-total-target="totalTax" class="ml-4"><%= invoice.total_tax.round(2) %>€</p></span>
+  <span class="flex justify-between text-black-200"><p>Total TTC</p><p data-invoice-total-target="totalWithTax" class="ml-4"><%= invoice.total_with_tax.round(2) %>€</p></span>
+</div>

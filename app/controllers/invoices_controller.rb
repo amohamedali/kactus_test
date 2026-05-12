@@ -1,5 +1,5 @@
 class InvoicesController < ApplicationController
-  before_action :set_invoice, only: %i[ show edit update destroy ]
+  before_action :set_invoice, only: %i[ show edit update destroy mark_as_validated ]
 
   # GET /invoices or /invoices.json
   def index
@@ -45,6 +45,11 @@ class InvoicesController < ApplicationController
         format.json { render json: @invoice.errors, status: :unprocessable_entity }
       end
     end
+  end
+
+  def mark_as_validated
+    @invoice.validate_invoice!
+    redirect_to @invoice
   end
 
   # DELETE /invoices/1 or /invoices/1.json

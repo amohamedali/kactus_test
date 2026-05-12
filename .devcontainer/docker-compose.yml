@@ -73,13 +73,21 @@ services:
     # Add "forwardPorts": ["5432"] to **devcontainer.json** to forward PostgreSQL locally.
     # (Adding the "ports" property to this file will not forward from a Codespace.)
 
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - app-network
+
 # Persistent storage for PostgreSQL data
 volumes:
   postgres-data:
     # Named volume ensures data persists across container restarts
     # Located at /var/lib/postgresql/data inside the container
 
-# Custom bridge network for service communication  
+# Custom bridge network for service communication
 # Replaces the problematic network_mode: service:db approach
 networks:
   app-network:

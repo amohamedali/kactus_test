@@ -1,24 +1,22 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Installation
 
-Things you may want to cover:
+```
+$ start you docker-compose found in the .devcontainer/ file
+$ bundle install
+$ bin/dev
+```
 
-* Ruby version
+## Left to do
 
-* System dependencies
+- Add missing tests on contollers and front-end
+- Fixing getting params for TVA as interger and transform them in db to fraction or have a dropdown
+- Remove unused code
+- Fix design colors, fonts and borders
 
-* Configuration
+## Future Enhancements
 
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+- Add an export to pdf for invoices
+- Add emailing an invoice
+- Add a product catalogue instead of manually having each product inputed each time

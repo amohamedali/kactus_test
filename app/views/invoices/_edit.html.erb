@@ -31,11 +31,11 @@
     </table>
   </div>
 
-
-
   <div class="flex justify-end mt-2">
-    <%#= render "invoice_total", invoice: invoice %>
-    <%= link_to invoice_validate_path(invoice), class: "flex p-1.5 bg-yellow-400 rounded-lg hover:bg-yellow-100 justify-between text-black-200 hover:text-gray-400 border border-gray-200 p-3" do %>
+    <%= render "invoice_total", invoice: invoice %>
+  </div>
+  <div class="flex justify-end mt-4">
+    <%= link_to mark_as_validated_invoice_path(invoice), data: { turbo_method: :post }, class: "flex p-1.5 bg-yellow-400 rounded-lg hover:bg-yellow-500 justify-between text-black-200 hover:text-black-400 p-3" do %>
       Validate Invoice <%= heroicon "arrow-right", options: { class: "w-4 m-1" } %>
     <% end %>
   </div>

@@ -24,6 +24,9 @@ class InvoiceItem < ApplicationRecord
 
   belongs_to :invoice
 
+  after_save :broadcast_total
+  after_destroy :broadcast_total
+
   def total
     price * quantity
   end
@@ -46,6 +49,10 @@ private
 
   def validate_invoice_not_validated
     throw(:abort) if invoice_must_not_validated
+  end
+
+  def broadcast_total
+    ActionCable.server.broadcast("invoice_total_#{invoice_id}", invoice.totals)
   end
 
 end

@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   resources :invoices, except: [:edit] do
-    get :validate
+    member do
+      post :mark_as_validated
+    end
     resources :invoice_items, only: [:create, :update, :destroy]
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

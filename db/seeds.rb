@@ -31,9 +31,9 @@ InvoiceItem.find_or_create_by!(invoice: b_invoice, name: "Farewell", price: 23, 
 ### Invoice 3
 v_invoice = Invoice.find_or_create_by!(name: "Validated Invoice")
 
-InvoiceItem.find_or_create_by!(invoice: s_invoice, name: "Welcoming", price: 23, tva: 0.20, quantity: 1)
-InvoiceItem.find_or_create_by!(invoice: s_invoice, name: "Dinner", price: 13, tva: 0.20, quantity: 20)
-InvoiceItem.find_or_create_by!(invoice: s_invoice, name: "Fireworks", price: 130, tva: 0.20, quantity: 1)
-InvoiceItem.find_or_create_by!(invoice: s_invoice, name: "Farewell", price: 23, tva: 0.20, quantity: 1)
+InvoiceItem.find_or_create_by!(invoice: v_invoice, name: "Welcoming", price: 23, tva: 0.20, quantity: 1)
+InvoiceItem.find_or_create_by!(invoice: v_invoice, name: "Dinner", price: 13, tva: 0.20, quantity: 20)
+InvoiceItem.find_or_create_by!(invoice: v_invoice, name: "Fireworks", price: 130, tva: 0.20, quantity: 1)
+InvoiceItem.find_or_create_by!(invoice: v_invoice, name: "Farewell", price: 23, tva: 0.20, quantity: 1)
 
 v_invoice.validate_invoice!
